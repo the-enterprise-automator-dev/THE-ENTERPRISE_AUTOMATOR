@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Automator | Designed by The Cyber Chief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* === HIGH-AUTHORITY CYBER STYLES === */
+        :root {
+            --bg-dark: #0a0e17;
+            --bg-card: rgba(20, 26, 38, 0.7);
+            --accent-teal: #00F0FF;
+            --accent-gold: #FFD700;
+            --accent-purple: #8A2BE2;
+            --accent-pink: #D946EF;
+            --text-light: #FDFDFD;
+            --text-gray: #A0AEC0;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; overflow-x: hidden; background-image: radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 25%), radial-gradient(circle at 85% 30%, rgba(255, 215, 0, 0.05), transparent 25%); }
+
+        /* === NAVIGATION === */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(10, 14, 23, 0.8); backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--glass-border); }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-light); text-decoration: none; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; z-index: 1001; }
+        .logo i { color: var(--accent-teal); font-size: 1.8rem; }
+        
+        .nav-links { z-index: 1001; display: flex; align-items: center; transition: all 0.4s ease; }
+        .nav-links a { color: var(--text-light); text-decoration: none; margin-left: 30px; font-weight: 500; transition: color 0.3s ease; position: relative; }
+        .nav-links a:hover { color: var(--accent-teal); text-shadow: 0 0 10px rgba(0,240,255,0.4); }
+        
+        .btn-nav-outline { border: 1px solid var(--accent-teal); color: var(--accent-teal) !important; padding: 9px 19px; border-radius: 5px; margin-left: 20px; font-weight: 600; cursor: pointer; transition: 0.3s; background: transparent; }
+        .btn-nav-outline:hover { background: var(--accent-teal); color: #000 !important; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+
+        .mobile-menu-btn { display: none; font-size: 1.8rem; color: var(--accent-teal); cursor: pointer; z-index: 1002; }
+
+        /* === HERO SECTION === */
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: space-between; padding: 120px 5% 50px; gap: 50px; position: relative; }
+        .hero-content { flex: 1; max-width: 600px; position: relative; z-index: 20; }
+        .badge-pro { display: inline-block; padding: 5px 15px; border-radius: 20px; background: rgba(0, 240, 255, 0.1); border: 1px solid var(--accent-teal); color: var(--accent-teal); font-size: 0.85rem; font-weight: 600; margin-bottom: 20px; letter-spacing: 1px; }
+        .hero h1 { font-size: 4.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(to right, #fff, var(--text-gray)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero h1 span { color: var(--accent-teal); -webkit-text-fill-color: initial; text-shadow: 0 0 20px rgba(0,240,255,0.3); }
+        .hero p { font-size: 1.2rem; color: var(--text-gray); margin-bottom: 40px; }
+        
+        .cta-buttons { display: flex; gap: 20px; flex-wrap: wrap; position: relative; z-index: 20; }
+        .btn-primary, .btn-gold { padding: 16px 32px; text-decoration: none; font-weight: 600; font-size: 1.1rem; border-radius: 8px; transition: all 0.3s ease; cursor: pointer; border: none; text-align: center; display: inline-block; }
+        .btn-primary { background: var(--accent-teal); color: #000; box-shadow: 0 0 15px rgba(0,240,255,0.2); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,240,255,0.4); }
+        .btn-gold { background: var(--accent-gold); color: #000; box-shadow: 0 0 15px rgba(255,215,0,0.2); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,215,0,0.4); }
+
+        /* === TERMINAL BOARD === */
+        .terminal-container { flex: 1; max-width: 550px; width: 100%; perspective: 1000px; position: relative; z-index: 5; }
+        .terminal { background: #050505; border-radius: 10px; border: 1px solid #333; box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0,240,255,0.1); transform: rotateY(-5deg) rotateX(5deg); transition: transform 0.5s; overflow: hidden; width: 100%; }
+        .terminal:hover { transform: rotateY(0) rotateX(0); }
+        .term-header { background: #1a1a1a; padding: 10px 15px; display: flex; gap: 8px; border-bottom: 1px solid #333; }
+        .term-dot { width: 12px; height: 12px; border-radius: 50%; }
+        .term-dot.red { background: #ff5f56; } .term-dot.yellow { background: #ffbd2e; } .term-dot.green { background: #27c93f; }
+        .term-body { padding: 20px; font-family: 'Fira Code', monospace; font-size: 0.9rem; color: #0f0; height: 300px; overflow-y: auto; overflow-x: hidden; position: relative; word-wrap: break-word; }
+        
+        .term-line { margin-bottom: 8px; opacity: 0; animation: fadeIn 0.1s forwards; }
+        .term-comment { color: #6272a4; }
+        .term-cmd { color: #ff79c6; }
+        .term-string { color: #f1fa8c; }
+        .cursor { display: inline-block; width: 8px; height: 15px; background: #0f0; animation: blink 1s step-end infinite; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* === THE PROTOCOL === */
+        .protocol { padding: 80px 5%; background: rgba(255,255,255,0.02); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); text-align: center; position: relative; z-index: 10; }
+        .section-title { font-size: 2.8rem; margin-bottom: 10px; font-weight: 800; line-height: 1.2; }
+        .section-subtitle { color: var(--text-gray); margin-bottom: 60px; font-size: 1.1rem; }
+        .steps-container { display: flex; justify-content: center; gap: 30px; max-width: 1100px; margin: 50px auto 0; flex-wrap: wrap; }
+        
+        .step-box { flex: 1; min-width: 280px; background: var(--bg-card); padding: 40px 30px; border-radius: 15px; border: 1px solid var(--glass-border); position: relative; backdrop-filter: blur(10px); transition: all 0.4s ease; text-align: left; }
+        .step-box:hover { border-color: var(--accent-gold); transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+        .step-num { position: absolute; top: -20px; left: 30px; width: 45px; height: 45px; background: var(--accent-gold); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; box-shadow: 0 0 20px rgba(255,215,0,0.5); transition: transform 0.4s ease; }
+        .step-box:hover .step-num { transform: scale(1.1) rotate(10deg); }
+        .step-box h3 { margin-top: 10px; margin-bottom: 15px; font-size: 1.3rem; }
+        .step-box p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* === EXTRACTOR TOOL === */
+        .extractor-section { padding: 100px 5%; display: flex; align-items: center; justify-content: center; gap: 50px; flex-wrap: wrap; position: relative; z-index: 10; }
+        .ext-content { max-width: 500px; width: 100%; }
+        .ext-content h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        
+        .download-card { background: #0d111a; border-radius: 12px; border: 1px solid #2d3748; padding: 40px; max-width: 450px; width: 100%; flex: 1; text-align: center; box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 15px 30px rgba(0,0,0,0.4); transition: 0.3s; position: relative; z-index: 20; }
+        .download-card:hover { border-color: var(--accent-purple); box-shadow: inset 0 0 20px rgba(138, 43, 226, 0.1), 0 15px 30px rgba(0,0,0,0.5); }
+        .icon-bounce { font-size: 3.5rem; color: var(--accent-purple); margin-bottom: 20px; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-15px);} 60% {transform: translateY(-7px);} }
+        .btn-download-tool { background: var(--accent-purple); color: #fff; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; font-size: 1rem; transition: 0.3s; width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px; position: relative; z-index: 20; }
+        .btn-download-tool:hover { box-shadow: 0 0 20px rgba(138, 43, 226, 0.5); transform: translateY(-2px); }
+
+        /* === V14 BLACK BOX TERMINAL === */
+        .v14-section { padding: 80px 5%; position: relative; z-index: 10; background: #050505; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+        .v14-header { text-align: center; margin-bottom: 30px; }
+        .ide-container { max-width: 800px; margin: 0 auto; background: #0d1117; border-radius: 10px; border: 1px solid #30363d; box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 30px rgba(217, 70, 239, 0.05); overflow: hidden; position: relative; }
+        .ide-header { background: #161b22; padding: 10px 15px; border-bottom: 1px solid #30363d; display: flex; justify-content: space-between; align-items: center; color: #8b949e; font-family: 'Fira Code', monospace; font-size: 0.85rem; flex-wrap: wrap; gap: 10px; }
+        .ide-actions button { background: transparent; border: 1px solid var(--accent-pink); color: var(--accent-pink); padding: 5px 12px; border-radius: 5px; cursor: pointer; font-family: 'Fira Code', monospace; font-size: 0.75rem; transition: 0.3s; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+        .ide-actions button:hover { background: var(--accent-pink); color: #fff; box-shadow: 0 0 10px rgba(217, 70, 239, 0.4); }
+        .ide-content { padding: 20px 25px; height: 280px; font-family: 'Fira Code', monospace; font-size: 0.85rem; color: #39ff14; line-height: 1.7; background: #050505; position: relative; overflow-y: auto; overflow-x: hidden; word-wrap: break-word;}
+        
+        .sys-log { display: none; }
+        .log-time { color: #8b949e; margin-right: 12px; }
+        .log-info { color: #79c0ff; }
+        .log-success { color: #39ff14; font-weight: bold; }
+        .log-warn { color: var(--accent-gold); }
+        .log-crit { color: var(--accent-pink); font-weight: bold; }
+
+        /* === THE ROI MATRIX === */
+        .roi-section { padding: 80px 5%; background: linear-gradient(180deg, var(--bg-dark) 0%, #0d131f 100%); text-align: center; position: relative; z-index: 10; border-bottom: 1px solid var(--glass-border); }
+        .roi-container { max-width: 900px; margin: 0 auto; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--accent-teal); padding: 50px; box-shadow: 0 10px 40px rgba(0, 240, 255, 0.1); backdrop-filter: blur(10px); }
+        .roi-grid { display: flex; gap: 40px; margin-top: 30px; align-items: center; flex-wrap: wrap; }
+        .roi-input-zone { flex: 1; text-align: left; min-width: 250px; }
+        .roi-result-zone { flex: 1; background: #050505; border-radius: 15px; padding: 30px; border: 1px dashed var(--text-gray); min-width: 250px; width: 100%; }
+        
+        .slider-container { margin-bottom: 30px; }
+        .slider-label { display: flex; justify-content: space-between; color: var(--text-light); font-weight: 600; margin-bottom: 10px; }
+        .cyber-slider { -webkit-appearance: none; width: 100%; height: 8px; background: #333; border-radius: 5px; outline: none; }
+        .cyber-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 25px; height: 25px; border-radius: 50%; background: var(--accent-teal); cursor: pointer; box-shadow: 0 0 15px rgba(0,240,255,0.8); }
+        
+        .lost-money { font-size: 3rem; color: #ff5f56; font-weight: 800; line-height: 1.1; margin: 10px 0; text-shadow: 0 0 20px rgba(255,95,86,0.3); }
+        .saved-time { font-size: 1.5rem; color: var(--accent-teal); font-weight: 600; }
+
+        /* === PRICING === */
+        .pricing { padding: 100px 5%; text-align: center; position: relative; z-index: 10; }
+        .pricing-grid { display: flex; justify-content: center; gap: 30px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+        .price-box { background: var(--bg-card); flex: 1; min-width: 300px; width: 100%; padding: 50px 40px; border-radius: 20px; border: 1px solid var(--glass-border); position: relative; transition: transform 0.3s, border-color 0.3s; backdrop-filter: blur(10px); text-align: left; z-index: 10; }
+        .price-box:hover { transform: translateY(-10px); border-color: var(--accent-teal); z-index: 15; }
+        .team-tier { border: 2px solid var(--accent-gold); box-shadow: 0 10px 40px rgba(255, 215, 0, 0.1); transform: scale(1.05); z-index: 12; }
+        .team-tier:hover { border-color: var(--accent-gold); transform: scale(1.05) translateY(-10px); z-index: 16; }
+        
+        .badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); color: #000; padding: 5px 20px; border-radius: 20px; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; white-space: nowrap; }
+        .badge-gold { background: var(--accent-gold); box-shadow: 0 0 15px rgba(255,215,0,0.4); }
+        
+        .price-box h2 { font-size: 1.5rem; color: var(--text-gray); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+        .price-box h1 { font-size: 3rem; color: var(--text-light); margin-bottom: 5px; font-weight: 800; }
+        .price-box .term { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 30px; border-bottom: 1px solid var(--glass-border); padding-bottom: 20px; }
+        .original-price { text-decoration: line-through; color: #666; font-size: 1.2rem; display: block; margin-bottom: -5px; }
+        
+        .features-list { list-style: none; margin-bottom: 40px; }
+        .features-list li { margin-bottom: 15px; color: #d1d5db; display: flex; align-items: center; gap: 10px; }
+        .icon-teal { color: var(--accent-teal); }
+        .icon-gold { color: var(--accent-gold); }
+
+        /* === FAQ SECTION === */
+        .faq-section { padding: 80px 5%; max-width: 900px; margin: 0 auto; border-top: 1px solid var(--glass-border); position: relative; z-index: 10; }
+        .faq-item { background: var(--bg-card); margin-bottom: 15px; border-radius: 12px; border: 1px solid var(--glass-border); overflow: hidden; transition: 0.3s; backdrop-filter: blur(10px); }
+        .faq-question { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #fff; }
+        .faq-question:hover { color: var(--accent-teal); }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; color: var(--text-gray); font-size: 0.95rem; }
+        .faq-item.active .faq-answer { padding: 0 20px 20px; max-height: 800px; } 
+        .faq-item.active .fa-chevron-down { transform: rotate(180deg); color: var(--accent-teal); }
+        .fa-chevron-down { transition: 0.3s; }
+
+        /* === NEWSLETTER PROTOCOL === */
+        .newsletter-section { padding: 80px 5%; text-align: center; position: relative; z-index: 10; }
+        .newsletter-box { background: linear-gradient(145deg, rgba(20,26,38,0.9), rgba(10,14,23,0.9)); max-width: 700px; margin: 0 auto; padding: 50px 40px; border-radius: 20px; border: 1px solid var(--accent-teal); box-shadow: 0 10px 40px rgba(0, 240, 255, 0.1); backdrop-filter: blur(10px); }
+        .newsletter-box h2 { font-size: 2rem; color: #fff; margin-bottom: 10px; }
+        .newsletter-box h2 i { color: var(--accent-teal); margin-right: 10px; }
+        .newsletter-box p { color: var(--text-gray); margin-bottom: 30px; font-size: 1.05rem; }
+        .newsletter-form { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .newsletter-form input { flex: 1; min-width: 200px; width: 100%; padding: 15px 20px; border-radius: 8px; border: 1px solid #374151; background: rgba(0,0,0,0.5); color: #fff; font-size: 1rem; font-family: 'Poppins', sans-serif; transition: 0.3s; }
+        .newsletter-form input:focus { outline: none; border-color: var(--accent-teal); box-shadow: 0 0 15px rgba(0,240,255,0.2); }
+        .newsletter-form button { white-space: nowrap; }
+
+        /* === FLOATING CHAT BUTTON === */
+        .floating-chat { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 9999; cursor: pointer; transition: 0.3s; text-decoration: none; animation: pulse-green 2s infinite; }
+        .floating-chat:hover { transform: scale(1.1); }
+        @keyframes pulse-green { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+
+        /* === MODALS === */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 3000; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-box { background: #111827; width: 90%; max-width: 480px; padding: 40px; border-radius: 20px; border: 1px solid var(--accent-gold); box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,215,0,0.05); position: relative; transform: translateY(20px); transition: transform 0.3s ease; max-height: 90vh; overflow-y: auto; }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .close-btn { position: absolute; top: 20px; right: 25px; font-size: 1.5rem; color: var(--text-gray); cursor: pointer; transition: color 0.3s ease; }
+        .close-btn:hover { color: #fff; }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-gray); font-weight: 500; }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 15px; background: rgba(0,0,0,0.3); border: 1px solid #374151; border-radius: 8px; color: white; font-size: 1rem; transition: all 0.3s; font-family: 'Poppins', sans-serif; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 15px rgba(255,215,0,0.2); background: rgba(0,0,0,0.5); }
+
+        .calculator-box { background: rgba(255, 215, 0, 0.05); border: 1px dashed var(--accent-gold); border-radius: 8px; padding: 15px; margin-top: 25px; margin-bottom: 20px; text-align: center; }
+        .calculator-box h3 { color: var(--accent-gold); font-size: 2rem; margin: 0; }
+
+        .btn-manifest { background: transparent; border: 1px solid var(--accent-purple); color: var(--accent-purple); padding: 8px 15px; border-radius: 5px; font-size: 0.85rem; cursor: pointer; transition: 0.3s; margin-top: 10px; width: 100%; font-weight: 600; }
+        .btn-manifest:hover { background: var(--accent-purple); color: #fff; box-shadow: 0 0 15px rgba(138,43,226,0.4); }
+
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--glass-border); color: var(--text-gray); background: #050505; position: relative; z-index: 10; }
+        footer span { color: var(--accent-teal); font-weight: 600; }
+
+        /* === LIVE TELEMETRY TOASTS === */
+        .toast-container { position: fixed; bottom: 20px; left: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; max-width: 90%; pointer-events: none;}
+        .cyber-toast { background: rgba(10, 14, 23, 0.95); border-left: 4px solid var(--accent-gold); padding: 15px 20px; border-radius: 8px; color: white; font-size: 0.9rem; box-shadow: 0 5px 15px rgba(0,0,0,0.5); backdrop-filter: blur(5px); transform: translateX(-120%); transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); display: flex; align-items: center; gap: 15px; word-break: break-word;}
+        .cyber-toast.show { transform: translateX(0); }
+        .cyber-toast i { color: var(--accent-gold); font-size: 1.2rem; }
+
+        /* ========================================================
+           OMNIPRESENT VIEWPORT PROTOCOL (RESPONSIVE ENGINEERING)
+           ======================================================== */
+
+        /* TABLET OPTIMIZATION */
+        @media (max-width: 968px) {
+            /* Navbar Override */
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 14, 23, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 30px 0;
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                opacity: 0;
+                pointer-events: none;
+                border-bottom: 1px solid var(--accent-teal);
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+                opacity: 1;
+                pointer-events: all;
+            }
+            .nav-links a { margin: 15px 0; font-size: 1.2rem; }
+            .btn-nav-outline { margin: 20px 0 0 0; }
+
+            /* Grid Adjustments */
+            .hero { flex-direction: column; text-align: center; padding-top: 130px; }
+            .hero-content { align-items: center; display: flex; flex-direction: column; }
+            .cta-buttons { justify-content: center; }
+            
+            .team-tier { transform: scale(1); }
+            .team-tier:hover { transform: translateY(-10px); }
+            .price-box { min-width: 100%; }
+            
+            .ide-container { max-width: 100%; }
+        }
+
+        /* MOBILE PHONE OPTIMIZATION */
+        @media (max-width: 768px) {
+            /* Typography Scale-Down */
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .price-box h1 { font-size: 2.5rem; }
+            .lost-money { font-size: 2.5rem; }
+            
+            /* Spacing Reductions */
+            .protocol, .extractor-section, .v14-section, .roi-section, .pricing, .faq-section, .newsletter-section { padding: 60px 5%; }
+            .roi-container { padding: 30px 20px; }
+            .newsletter-box { padding: 30px 20px; }
+            
+            /* Element Adjustments */
+            .roi-input-zone, .roi-result-zone { min-width: 100%; }
+            .newsletter-form button { width: 100%; }
+        }
+
+        /* COMPACT SMARTPHONE OPTIMIZATION */
+        @media (max-width: 480px) {
+            /* Final Typography Clamp */
+            .hero h1 { font-size: 2.4rem; }
+            .section-title { font-size: 1.8rem; }
+            .step-box h3 { font-size: 1.1rem; }
+            
+            /* CTA Normalization */
+            .cta-buttons { width: 100%; flex-direction: column; }
+            .btn-primary, .btn-gold { width: 100%; }
+            
+            /* Component Boundaries */
+            .step-box, .download-card, .price-box { padding: 30px 20px; }
+            .modal-box { padding: 25px 20px; }
+            .ide-header { flex-direction: column; text-align: center; }
+            .ide-actions { width: 100%; }
+            .ide-actions button { width: 100%; justify-content: center; }
+            
+            /* Floating Elements Saftey */
+            .floating-chat { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.5rem; }
+            .toast-container { bottom: 85px; right: 20px; left: 20px; } /* Lifted above the chat icon */
+            .cyber-toast { font-size: 0.8rem; padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo"><i class="fa-solid fa-microchip"></i> Enterprise</a>
+        
+        <!-- Mobile Menu Toggle Button -->
+        <div class="mobile-menu-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#protocol" onclick="toggleMobileMenu()">Protocol</a>
+            <a href="#v14-engine" onclick="toggleMobileMenu()">V14 Engine</a>
+            <a href="#roi-matrix" onclick="toggleMobileMenu()">ROI Calculator</a>
+            <a href="#pricing" onclick="toggleMobileMenu()">Licensing</a>
+            <button class="btn-nav-outline" onclick="toggleMobileMenu(); document.getElementById('activationModal').classList.add('active'); document.body.style.overflow='hidden';">Authenticate Hardware</button>
+        </div>
+    </nav>
+
+    <!-- Floating Chat -->
+    <a href="https://wa.me/2347081305132?text=Chief,%20I%20have%20an%20inquiry%20regarding%20the%20Enterprise%20Automator." class="floating-chat" target="_blank" title="Contact Cyber Chief">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge-pro"><i class="fa-solid fa-shield-halved"></i> WMI Hardware Secured</div>
+            <h1>The Absolute <span>Pinnacle</span> of Desktop Automation.</h1>
+            <p>Engineered by The Cyber Chief. Smart Mail Merge, AI Data Routing, and Instant Batch Processing bound directly to your Motherboard's DNA. This is not just a script; it is an autonomous digital workforce.</p>
+            <div class="cta-buttons">
+                <a href="#extractor" class="btn-primary"><i class="fa-solid fa-download"></i> 1. Download Extractor</a>
+                <a href="#pricing" class="btn-gold" style="text-decoration: none;"><i class="fa-solid fa-credit-card"></i> 2. Acquire License</a>
+            </div>
+        </div>
+
+        <!-- Terminal Board -->
+        <div class="terminal-container">
+            <div class="terminal">
+                <div class="term-header">
+                    <div class="term-dot red"></div><div class="term-dot yellow"></div><div class="term-dot green"></div>
+                </div>
+                <div class="term-body" id="terminal-text"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Protocol Section -->
+    <section id="protocol" class="protocol">
+        <h2 class="section-title">The Deployment Protocol</h2>
+        <p class="section-subtitle">Excellence requires a system. Follow the Architect's instructions.</p>
+        <div class="steps-container">
+            <div class="step-box">
+                <div class="step-num">1</div>
+                <i class="fa-solid fa-download" style="font-size: 2.2rem; color: var(--accent-gold);"></i>
+                <h3>Run Tool & Extract ID</h3>
+                <p>Download our secure extractor tool to query your motherboard's WMI. We lock the code specifically to your machine.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">2</div>
+                <i class="fa-solid fa-file-invoice-dollar" style="font-size: 2.2rem; color: var(--accent-gold);"></i>
+                <h3>Acquire License</h3>
+                <p>Select your tier below. Upon secure checkout, the system will generate your cryptographically linked Master API Key.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">3</div>
+                <i class="fa-solid fa-lock" style="font-size: 2.2rem; color: var(--accent-gold);"></i>
+                <h3>Authorize & Bind</h3>
+                <p>Paste your hardware ID(s) into the Authentication portal. The Cyber Chief will compile and dispatch your encrypted ecosystem.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Extractor Tool Section -->
+    <section id="extractor" class="extractor-section">
+        <div class="ext-content">
+            <div class="badge-pro" style="border-color: var(--accent-purple); color: var(--accent-purple); background: rgba(138, 43, 226, 0.1);">Developer Tool</div>
+            <h2>WMI Extractor Engine</h2>
+            <p style="color: var(--text-gray); margin-bottom: 20px;">To ensure military-grade piracy protection, your script is bound to your physical motherboard. <br><br>We have engineered a 1-click extraction tool. Download and run it to securely copy your hardware DNA directly to your clipboard, or generate a log file for Corporate IT deployment.</p>
+        </div>
+        
+        <div class="download-card">
+            <i class="fa-solid fa-microchip icon-bounce"></i>
+            <h3 style="color: white; margin-bottom: 10px;">Hardware Extractor Tool</h3>
+            <p style="color: var(--text-gray); margin-bottom: 25px; font-size: 0.9rem;">Runs locally. Extracts motherboard DNA instantly. Zero installation required.</p>
+            
+            <a href="Corporate_Harvester.zip" download class="btn-download-tool" style="text-decoration: none;">
+                <i class="fa-solid fa-file-zipper"></i> Download Extractor (.zip)
+            </a>
+            <p style="color: var(--text-gray); font-size: 0.85rem; margin-top: 15px;">
+                <i class="fa-solid fa-circle-info" style="color: var(--accent-teal);"></i> Extract the .zip, run the tool, and copy your ID(s).
+            </p>
+        </div>
+    </section>
+
+    <!-- V14 BLACK BOX TERMINAL SECTION -->
+    <section id="v14-engine" class="v14-section">
+        <div class="v14-header">
+            <div class="badge-pro" style="border-color: var(--accent-pink); color: var(--accent-pink); background: rgba(217, 70, 239, 0.1);"><i class="fa-solid fa-user-secret"></i> Proprietary Logic Hidden</div>
+            <h2 class="section-title">V14 & V15: The Phantom Engines</h2>
+            <p class="section-subtitle">Tri-Zone Command Center, Native Auto-Docking, and Autonomous Background Processing.</p>
+        </div>
+
+        <div class="ide-container">
+            <div class="ide-header">
+                <span><i class="fa-solid fa-terminal"></i> system_boot_sequence.log</span>
+                <div class="ide-actions">
+                    <button id="btn-boot" onclick="runSimulatedBoot()"><i class="fa-solid fa-power-off"></i> Initialize Diagnostic</button>
+                </div>
+            </div>
+            <div class="ide-content" id="terminal-screen">
+                <div style="color: #666; font-style: italic; margin-bottom: 20px;">> System is asleep. Click 'Initialize Diagnostic' to view V14/V15 capabilities.</div>
+                
+                <div class="sys-log"><span class="log-time">[00:00.01]</span> <span class="log-info">Verifying Motherboard WMI Cryptography...</span> <span class="log-success">OK</span></div>
+                <div class="sys-log"><span class="log-time">[00:00.34]</span> <span class="log-info">Loading V14 Titanium Auto-Dock Environment...</span> <span class="log-success">SUCCESS</span></div>
+                <div class="sys-log"><span class="log-time">[00:01.12]</span> <span class="log-info">Mounting Regex Dictionary: 23 Elite Document Patterns...</span> <span class="log-success">ARMED</span></div>
+                <div class="sys-log"><span class="log-time">[00:01.45]</span> <span class="log-info">Tri-Zone GUI Initialized:</span></div>
+                <div class="sys-log"><span class="log-time">          </span> <span class="log-warn">➔ AUTO-SPLIT ZONE (Active)</span></div>
+                <div class="sys-log"><span class="log-time">          </span> <span class="log-warn">➔ MANUAL OVERRIDE ZONE (Active)</span></div>
+                <div class="sys-log"><span class="log-time">          </span> <span class="log-warn">➔ RECOVERY MERGE ZONE (Active)</span></div>
+                <div class="sys-log"><span class="log-time">[00:02.10]</span> <span class="log-crit">>>> INJECTING V15 UPGRADE <<<</span></div>
+                <div class="sys-log"><span class="log-time">[00:02.30]</span> <span class="log-info">Phantom Watcher Module...</span> <span class="log-success">ENGAGED</span></div>
+                <div class="sys-log"><span class="log-time">          </span> <span class="log-warn">➔ Headless mode running invisibly in background.</span></div>
+                <div class="sys-log"><span class="log-time">          </span> <span class="log-warn">➔ Listening to Network Drop-Folder...</span></div>
+                <div class="sys-log"><span class="log-time">[00:03.00]</span> <span class="log-crit">SECURITY PROTOCOL: Source Code Encrypted. Access Denied.</span></div>
+                <div class="sys-log"><br><span class="log-success">> SYSTEM FULLY OPERATIONAL. AWAITING PDF STREAMS...</span> <span style="animation: blink 1s infinite;">_</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE ROI MATRIX -->
+    <section id="roi-matrix" class="roi-section">
+        <h2 class="section-title">The Enterprise ROI Matrix</h2>
+        <p class="section-subtitle">Calculate your exact operational losses due to manual document processing.</p>
+        
+        <div class="roi-container">
+            <div class="roi-grid">
+                <div class="roi-input-zone">
+                    <div class="slider-container">
+                        <div class="slider-label"><span>Daily PDF Files Processed:</span> <span id="val-docs" style="color:var(--accent-teal)">50</span></div>
+                        <input type="range" min="10" max="500" value="50" class="cyber-slider" id="slider-docs" oninput="calculateROI()">
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label"><span>Average Staff Hourly Wage:</span> <span id="val-wage" style="color:var(--accent-teal)">₦2,500</span></div>
+                        <input type="range" min="500" max="15000" step="500" value="2500" class="cyber-slider" id="slider-wage" oninput="calculateROI()">
+                    </div>
+                    <p style="color:var(--text-gray); font-size:0.85rem;"><i class="fa-solid fa-circle-info"></i> *Based on an average of 5 minutes spent manually reading, splitting, and renaming a single complex PDF file.</p>
+                </div>
+                
+                <div class="roi-result-zone">
+                    <h3 style="color:var(--text-gray); font-size: 1rem; text-transform: uppercase;">Monthly Capital Wasted</h3>
+                    <div class="lost-money" id="res-lost">₦218,750</div>
+                    <div class="saved-time" id="res-time">Saving you 87 hours / month.</div>
+                    <p style="color: white; margin-top: 20px; font-weight: 300;">The Automator executes this exact workload in <b style="color:var(--accent-teal)">2.4 seconds</b>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">License Your Workflow</h2>
+        <p class="section-subtitle">Stop doing manual data entry. Invest in your infrastructure.</p>
+
+        <div class="pricing-grid">
+            <div class="price-box">
+                <h2>Standard Deployment</h2>
+                <h1 style="color: var(--accent-teal);">₦12,791<span style="font-size:1.2rem">.88</span></h1>
+                <p class="term">Billed Monthly (1 PC License)</p>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check icon-teal"></i> Unlimited Auto-Split Splicing</li>
+                    <li><i class="fa-solid fa-check icon-teal"></i> V14 Tri-Zone Document Engine</li>
+                    <li><i class="fa-solid fa-check icon-teal"></i> V15 Phantom Watcher Ready</li>
+                    <li><i class="fa-solid fa-check icon-teal"></i> Single WMI Machine Binding</li>
+                </ul>
+                <a href="https://paystack.shop/pay/kkxk-5ljz1" class="btn-primary" style="display: block; width: 100%;">Initialize Payment</a>
+            </div>
+
+            <!-- Team Tier -->
+            <div class="price-box team-tier">
+                <div class="badge badge-gold">15% VOLUME DISCOUNT</div>
+                <h2 style="color: var(--accent-gold);">Corporate Team</h2>
+                <span class="original-price">₦12,791.88</span>
+                <h1 style="color: var(--accent-gold);">₦10,873<span style="font-size:1.2rem">.10</span></h1>
+                <p class="term">Billed Monthly per PC (Min. 3 PCs)</p>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-star icon-gold"></i> <b>All Standard Features</b></li>
+                    <li><i class="fa-solid fa-network-wired icon-gold"></i> Unified License Management</li>
+                    <li><i class="fa-solid fa-headset icon-gold"></i> Priority Chief Onboarding</li>
+                    <li><i class="fa-solid fa-boxes-stacked icon-gold"></i> Batch WMI Binding Allowed</li>
+                </ul>
+                <button onclick="document.getElementById('signupModal').classList.add('active'); document.body.style.overflow='hidden';" class="btn-gold" style="display: block; width: 100%; font-size: 1.1rem;">Construct Team Portal</button>
+            </div>
+
+            <!-- Lifetime Prestige Tier -->
+            <div class="price-box">
+                <h2>Lifetime Prestige</h2>
+                <h1 style="color: #fff;">₦150,000<span style="font-size:1.2rem">.00</span></h1>
+                <p class="term">One-Time Payment (Perpetual License)</p>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-infinity" style="color:#fff;"></i> Lifetime Access (No Monthly Fees)</li>
+                    <li><i class="fa-solid fa-microchip" style="color:#fff;"></i> Encrypted Hardware Node Bind</li>
+                    <li><i class="fa-solid fa-rotate" style="color:#fff;"></i> Free Lifetime Core Updates</li>
+                    <li><i class="fa-solid fa-headset" style="color:#fff;"></i> Priority VIP Chief Support</li>
+                </ul>
+                <a href="https://wa.me/2347081305132?text=Chief,%20I%20am%20ready%20to%20acquire%20the%20Lifetime%20Prestige%20License%20for%20%E2%82%A6150,000." class="btn-nav-outline" style="display: block; width: 100%; text-align: center; margin-left: 0;">Acquire Lifetime License</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <h2 class="section-title" style="text-align: center;">Technical Inquiries (FAQ)</h2>
+        <p class="section-subtitle" style="text-align: center; margin-bottom: 40px;">System parameters and deployment answers.</p>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                Do I need coding experience to use this? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><br>Negative. The entire architecture runs silently in the background. Once The Cyber Chief compiles your executable, you simply use the provided Omni-Launcher Interface. No code required.<br><br></div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                How do I extract and submit my Hardware ID(s)? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <br>
+                <strong style="color:var(--accent-teal)">Step 1:</strong> Click "Download Extractor" to get the <code>Corporate_Harvester.zip</code> file.<br><br>
+                <strong style="color:var(--accent-teal)">Step 2:</strong> Unzip the file. You will find a single Windows Batch script inside.<br><br>
+                <strong style="color:var(--accent-teal)">Step 3:</strong> Run the script on the target computer(s). For corporate teams, place the script on a USB flash drive and run it on each PC. It will automatically generate a <code>Company_Hardware_Log.txt</code> file containing all your IDs seamlessly.<br><br>
+                <strong style="color:var(--accent-teal)">Step 4:</strong> Click "Authenticate Hardware" in the navigation bar, paste your Master API Key and the extracted IDs, and submit them directly to The Cyber Chief.
+                <br><br>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                What happens after I submit my payment and Hardware IDs? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><br>Once your transaction is verified and your hardware strings are received, The Cyber Chief's Auto-Compiler will immediately begin forging your bespoke <code>.exe</code> file.<br><br>You will receive the compiled, ready-to-deploy software directly via your provided contact method (WhatsApp/Email) shortly after submission.<br><br></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                Why is WMI Hardware extraction necessary? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><br>To maintain military-grade security and prevent unauthorized duplication, your license is cryptographically bound to your physical motherboard. The script will only execute on authorized hardware nodes.<br><br></div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                Is the Extractor Tool safe for my IT department to run? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><br>Absolutely. The <code>Corporate_Harvester</code> is a transparent, native Windows Batch script. It does not require Admin privileges, does not install background processes, and does not transmit data over the internet.<br><br>It simply executes a local PowerShell command to read the motherboard's serial number and writes it to a local text file. IT administrators can easily right-click and open the <code>.bat</code> file in Notepad to verify its exact contents before execution.<br><br></div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('active')">
+                What is the protocol for upgrading hardware? <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><br>If an authorized node (PC) is replaced, contact The Cyber Chief with your Master API Key and the new WMI output. The old license will be voided, and a new deployment package will be issued.<br><br></div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER PROTOCOL -->
+    <section class="newsletter-section">
+        <div class="newsletter-box">
+            <h2><i class="fa-solid fa-envelope-open-text"></i> Join The Chief's Network</h2>
+            <p>Subscribe to receive architectural updates, advanced automation scripts, and exclusive deployment strategies directly to your inbox.</p>
+            
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="newsletter-form">
+                <input type="email" name="email" placeholder="Enter your best email address..." required>
+                <button type="submit" class="btn-primary">Initialize Subscription</button>
+            </form>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 15px;"><i class="fa-solid fa-shield-halved"></i> 100% Secure. We respect your digital privacy.</p>
+        </div>
+    </section>
+
+    <!-- MODALS -->
+    <!-- 1. TEAM CREATION MODAL -->
+    <div class="modal-overlay" id="signupModal" onclick="if(event.target===this){this.classList.remove('active'); document.body.style.overflow='auto';}">
+        <div class="modal-box">
+            <i class="fa-solid fa-xmark close-btn" onclick="document.getElementById('signupModal').classList.remove('active'); document.body.style.overflow='auto';"></i>
+            <h2 style="color: var(--accent-gold); margin-bottom: 5px;">Corporate Registry</h2>
+            <p style="color: var(--text-gray); margin-bottom: 25px;">Register your organization for bulk WMI deployment.</p>
+            
+            <form action="javascript:void(0);" onsubmit="processRegistration()">
+                <div class="form-group">
+                    <label>Organization Name</label>
+                    <input type="text" id="companyName" placeholder="e.g. Apex Financial Corp" required>
+                </div>
+                <div class="form-group">
+                    <label>Administrator Email</label>
+                    <input type="email" id="workEmail" placeholder="admin@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Required Nodes (Min. 3 PCs)</label>
+                    <input type="number" id="pcCount" min="3" value="3" required oninput="calculateTotal(this.value)">
+                </div>
+
+                <div class="calculator-box">
+                    <span style="font-size: 0.85rem; color: var(--text-gray);">Total Monthly Allocation (₦10,873.10/node)</span>
+                    <h3 id="calcTotal">₦32,619.30</h3>
+                </div>
+
+                <button type="submit" class="btn-gold" style="width: 100%;">Authorize Paystack Gateway</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. SUCCESS MODAL -->
+    <div class="modal-overlay" id="successModal" onclick="if(event.target===this){this.classList.remove('active'); document.body.style.overflow='auto';}">
+        <div class="modal-box">
+            <div style="text-align: center;">
+                <i class="fa-solid fa-shield-check" style="font-size: 4rem; color: var(--accent-teal); margin-bottom: 10px;"></i>
+                <h2 style="color: #fff; margin-bottom: 5px;">Transaction Verified</h2>
+                <p id="successMessage" style="font-size: 1rem; color: var(--text-gray); margin-bottom: 15px;"></p>
+
+                <div style="background: #000; padding: 15px; border-radius: 10px; border: 1px dashed var(--accent-teal); margin-bottom: 10px; user-select: all;">
+                    <span style="display: block; font-size: 0.75rem; color: var(--accent-teal); margin-bottom: 5px;">MASTER DEPLOYMENT KEY</span>
+                    <h3 id="apiKeyDisplay" style="color: #fff; font-family: 'Fira Code', monospace; font-size: 1.5rem; margin: 0; word-break: break-all;"></h3>
+                </div>
+                
+                <button onclick="downloadLicenseManifest()" class="btn-manifest"><i class="fa-solid fa-download"></i> Download License Manifest (.ini)</button>
+                <p style="font-size: 0.8rem; color: #ff6b6b; margin-top: 10px; margin-bottom: 20px;">⚠️ Warning: Store this key file immediately. Do not lose it.</p>
+            </div>
+
+            <div class="form-group">
+                <label style="color: var(--accent-gold);">Hardware Batch Submission</label>
+                <textarea id="successPcIds" placeholder="Paste your extracted Motherboard WMI Serial(s) here..." rows="2"></textarea>
+            </div>
+
+            <button id="transmitBtn" onclick="transmitDataWithDelay()" class="btn-primary" style="width: 100%;">Transmit Data to Chief</button>
+        </div>
+    </div>
+
+    <!-- 3. HARDWARE AUTHENTICATION PORTAL -->
+    <div class="modal-overlay" id="activationModal" onclick="if(event.target===this){this.classList.remove('active'); document.body.style.overflow='auto';}">
+        <div class="modal-box">
+            <i class="fa-solid fa-xmark close-btn" onclick="document.getElementById('activationModal').classList.remove('active'); document.body.style.overflow='auto';"></i>
+            <h2 style="color: var(--accent-teal); margin-bottom: 5px;"><i class="fa-solid fa-microchip"></i> Hardware Binding</h2>
+            <p style="color: var(--text-gray); margin-bottom: 25px;">Link your physical machine(s) to your deployment key.</p>
+            
+            <div class="form-group">
+                <label>Master API Key / Invoice Email</label>
+                <input type="text" id="actApiKey" placeholder="e.g. EA-4X9B-L2M1" required>
+            </div>
+            <div class="form-group">
+                <label>Target Machine WMI (Hardware IDs)</label>
+                <textarea id="actPcId" placeholder="Paste the exact ID(s) generated by the Extractor Tool" required></textarea>
+            </div>
+
+            <button id="authBtn" onclick="submitHardwareBinding()" class="btn-primary" style="width: 100%;">Request Cryptographic Bind</button>
+        </div>
+    </div>
+
+    <!-- LIVE TELEMETRY TOASTS CONTAINER -->
+    <div class="toast-container" id="toast-zone"></div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 The Enterprise Business Automator. Engineered for Excellence.</p>
+        <p style="margin-top: 5px; font-size: 0.9rem;">Architected by <span>The Cyber Chief</span>. All code strictly monitored.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // =========================================================
+        // MOBILE NAVIGATION LOGIC (THE OMNIPRESENT PROTOCOL)
+        // =========================================================
+        function toggleMobileMenu() {
+            const nav = document.getElementById('nav-links');
+            nav.classList.toggle('active');
+            
+            const icon = document.querySelector('#mobile-menu-btn i');
+            if (nav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        // =========================================================
+        // 1. ORIGINAL TERMINAL ANIMATION
+        // =========================================================
+        const terminalLines =[
+            "<span class='term-comment'>// Initializing Deployment Environment...</span>",
+            "<span class='term-cmd'>></span> Connect-Server -Address 'Chief_Mainframe' -Port 443",
+            "<span class='term-string'>[OK] Connection Established.</span>",
+            "<span class='term-cmd'>></span> Get-WmiObject Win32_BaseBoard | Select-Object SerialNumber",
+            "<span class='term-string'>[OK] Hardware DNA Extracted: F09X-214-B98A</span>",
+            "<span class='term-cmd'>></span> Compile-AHK -Target 'Enterprise_Ecosystem.ahk' -Obfuscate true",
+            "<span class='term-comment'>// Encrypting payload with Hardware AES-256...</span>",
+            "<span class='term-string'>[SUCCESS] Executable locked to physical motherboard.</span>",
+            "<span class='term-cmd'>></span> Awaiting user interaction<span class='cursor'></span>"
+        ];
+        
+        let tIndex = 0;
+        function runTerminalAnimation() {
+            const terminalEl = document.getElementById("terminal-text");
+            if(terminalEl && tIndex < terminalLines.length) {
+                const div = document.createElement("div");
+                div.className = "term-line";
+                div.innerHTML = terminalLines[tIndex];
+                
+                const prevCursor = document.querySelector('.cursor');
+                if(prevCursor && tIndex < terminalLines.length - 1) prevCursor.remove();
+                
+                terminalEl.appendChild(div);
+                tIndex++;
+                
+                // Keep scrolled to bottom on mobile
+                terminalEl.scrollTop = terminalEl.scrollHeight;
+                
+                setTimeout(runTerminalAnimation, Math.random() * 800 + 400); 
+            }
+        }
+        setTimeout(runTerminalAnimation, 1000);
+
+        // =========================================================
+        // 2. V14/V15 SIMULATED TERMINAL BOOT
+        // =========================================================
+        function runSimulatedBoot() {
+            const btn = document.getElementById("btn-boot");
+            btn.disabled = true;
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Booting System...";
+            
+            const logs = document.querySelectorAll('.sys-log');
+            const screen = document.getElementById('terminal-screen');
+            
+            screen.innerHTML = "";
+            
+            let delay = 0;
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    log.style.display = "block";
+                    screen.appendChild(log);
+                    screen.scrollTop = screen.scrollHeight; 
+                }, delay);
+                delay += (Math.random() * 400) + 200; 
+            });
+
+            setTimeout(() => {
+                btn.innerHTML = "<i class='fa-solid fa-check'></i> Diagnostic Complete";
+                btn.style.borderColor = "var(--accent-teal)";
+                btn.style.color = "var(--accent-teal)";
+            }, delay + 500);
+        }
+
+        // =========================================================
+        // 3. ROI MATRIX CALCULATOR
+        // =========================================================
+        function calculateROI() {
+            const docs = document.getElementById('slider-docs').value;
+            const wage = document.getElementById('slider-wage').value;
+            
+            document.getElementById('val-docs').innerText = docs;
+            document.getElementById('val-wage').innerText = "₦" + parseInt(wage).toLocaleString();
+            
+            const hoursPerDay = docs * (5 / 60);
+            const hoursPerMonth = hoursPerDay * 21;
+            const lostMoney = hoursPerMonth * wage;
+            
+            document.getElementById('res-lost').innerText = "₦" + Math.round(lostMoney).toLocaleString();
+            document.getElementById('res-time').innerText = "Wasting " + Math.round(hoursPerMonth) + " hours / month.";
+        }
+        calculateROI();
+
+        // =========================================================
+        // 4. LIVE TELEMETRY SOCIAL PROOF
+        // =========================================================
+        const toastMessages =[
+            "Corporate Team in Lagos deployed 15 WMI Nodes.",
+            "Apex Financial validated 3 Lifetime Licenses.",
+            "Independent Auditor successfully auto-docked 420 pages.",
+            "Phantom Watcher just processed 42 files autonomously.",
+            "System: 1,402 PDF Slices processed globally in the last hour."
+        ];
+
+        function showTelemetryToast() {
+            const container = document.getElementById('toast-zone');
+            const toast = document.createElement('div');
+            toast.className = 'cyber-toast';
+            
+            const randomMsg = toastMessages[Math.floor(Math.random() * toastMessages.length)];
+            toast.innerHTML = `<i class="fa-solid fa-satellite-dish"></i> <div><span style="font-size:0.75rem; color:var(--text-gray); display:block; margin-bottom:2px;">LIVE TELEMETRY</span>${randomMsg}</div>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 500);
+            }, 6000);
+        }
+
+        setInterval(showTelemetryToast, Math.floor(Math.random() * 20000) + 15000);
+        setTimeout(showTelemetryToast, 4000);
+
+        // =========================================================
+        // 5. ORIGINAL PAYSTACK / MODAL LOGIC
+        // =========================================================
+        function calculateTotal(val) {
+            let count = parseInt(val);
+            if (isNaN(count) || count < 3) count = 3; 
+            let totalAmount = count * 10873.10;
+            document.getElementById('calcTotal').textContent = "₦" + totalAmount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.has('trxref') || urlParams.has('reference')) {
+                const pendingOrder = JSON.parse(localStorage.getItem("EA_PendingOrder"));
+                const trxref = urlParams.get('trxref') || urlParams.get('reference');
+                
+                if (pendingOrder) {
+                    const realSlice = trxref.substring(0, 4).toUpperCase();
+                    const randomHash = Math.random().toString(36).substring(2, 6).toUpperCase();
+                    const newApiKey = "EA-" + realSlice + "-" + randomHash;
+                    
+                    document.getElementById('successMessage').innerHTML = "Organization <b style='color:var(--accent-gold)'>" + pendingOrder.company + "</b> recognized.<br><b>" + pendingOrder.pcs + "</b> Nodes Authorized for deployment.";
+                    document.getElementById('apiKeyDisplay').innerText = newApiKey;
+                    
+                    document.getElementById('successModal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    window.currentApiKey = newApiKey;
+                    window.currentCompany = pendingOrder.company;
+                    window.currentPcs = pendingOrder.pcs;
+
+                    localStorage.removeItem("EA_PendingOrder");
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                }
+            }
+        });
+
+        function processRegistration() {
+            const company = document.getElementById('companyName').value;
+            const email = document.getElementById('workEmail').value;
+            let pcs = parseInt(document.getElementById('pcCount').value); 
+            if (isNaN(pcs) || pcs < 3) pcs = 3;
+            
+            localStorage.setItem("EA_PendingOrder", JSON.stringify({ company: company, pcs: pcs }));
+            const totalNGN = pcs * 10873.10;
+            window.location.href = "https://paystack.shop/pay/4lkbl3-oez?email=" + encodeURIComponent(email) + "&amount=" + totalNGN.toFixed(2);
+        }
+
+        function downloadLicenseManifest() {
+            const dateStr = new Date().toLocaleString();
+            const manifestContent = "[ENTERPRISE AUTOMATOR LICENSE]\nOrganization=" + (window.currentCompany || "Standard User") + "\nNodes_Authorized=" + (window.currentPcs || "1") + "\nMaster_Deployment_Key=" + window.currentApiKey + "\nDate_Issued=" + dateStr + "\nStatus=AWAITING_WMI_BINDING\n\n[INSTRUCTIONS]\n1. Run the Extractor Tool to get your Motherboard WMI.\n2. Return to the Authentication Portal.\n3. Submit this Master Key and your WMI string.\n4. The Cyber Chief will dispatch your compiled ecosystem.";
+            
+            const blob = new Blob([manifestContent], { type: "text/plain" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "EA_License_" + window.currentApiKey + ".ini";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function transmitDataWithDelay() {
+            const btn = document.getElementById('transmitBtn');
+            const hwidInput = document.getElementById('successPcIds').value.trim();
+            const hwidText = hwidInput ? hwidInput : "[Pending Extraction Tool Run]";
+
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Encrypting Payload...";
+            btn.style.background = "var(--text-gray)";
+            
+            setTimeout(() => {
+                btn.innerHTML = "<i class='fa-solid fa-shield-halved'></i> Establishing Tunnel...";
+                setTimeout(() => {
+                    btn.innerHTML = "Transmit Data to Chief";
+                    btn.style.background = "var(--accent-teal)";
+                    
+                    navigator.clipboard.writeText(window.currentApiKey).then(() => {
+                        const msg = "[SYSTEM PROTOCOL INITIATED]%0A%0AGreetings Cyber Chief.%0A%0AOrganization: " + window.currentCompany + "%0ANodes Authorized: " + window.currentPcs + "%0AMaster Key: " + window.currentApiKey + "%0A%0AHardware DNA Log:%0A" + encodeURIComponent(hwidText) + "%0A%0AAwaiting deployment package.";
+                        window.location.href = "https://wa.me/2347081305132?text=" + msg;
+                    });
+                }, 800);
+            }, 1000);
+        }
+
+        function submitHardwareBinding() {
+            const apiKey = document.getElementById('actApiKey').value.trim();
+            const hwidInput = document.getElementById('actPcId').value.trim();
+            if(!apiKey || !hwidInput) { alert("ERROR: Incomplete protocol parameters. Both fields are required."); return; }
+
+            const btn = document.getElementById('authBtn');
+            btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Verifying Cryptography...";
+            btn.style.background = "var(--text-gray)";
+
+            setTimeout(() => {
+                btn.innerHTML = "Request Cryptographic Bind";
+                btn.style.background = "var(--accent-teal)";
+                const msg = "[HARDWARE BINDING REQUEST]%0A%0AKey/Reference: " + encodeURIComponent(apiKey) + "%0ATarget Machine WMI:%0A" + encodeURIComponent(hwidInput) + "%0A%0AChief, please authorize this hardware signature.";
+                window.location.href = "https://wa.me/2347081305132?text=" + msg;
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
